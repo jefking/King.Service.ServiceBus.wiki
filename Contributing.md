@@ -1,0 +1,1 @@
+Contributions are always welcome. If you have find any issues, please report them to the [Github Issues Tracker](https://github.com/jefking/King.Service.ServiceBus/issues).
