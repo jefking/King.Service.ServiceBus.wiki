@@ -8,10 +8,10 @@ There are a couple ways to dequeue your data:
 * [BusDequeue\<T\>](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/BusDequeue.cs)
 * [BusDequeueBatch\<T\>](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/BusDequeueBatch.cs)
 
-### [Sample Code](https://github.com/jefking/King.Service/tree/master/Worker/Queue)
-#### [Storage Dequeue](https://github.com/jefking/King.Service/blob/master/King.Service/Data/StorageDequeue.cs)
+### [Sample Code](https://github.com/jefking/King.Service.ServiceBus/tree/master/Demo)
+#### [Service Bus Dequeue](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/BusDequeue.cs)
 ```
-class MyDequeue : StorageDequeue<Model>
+class MyDequeue : BusDequeue<Model>
 {
     public MyDequeue(string connectionString)
         : base("queue", connectionString, new MyProcessor())
