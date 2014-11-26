@@ -15,4 +15,6 @@ await queue.SendBuffered(model, DateTime.UtcNow.AddSeconds(30));
 
 Capture Events
 ```
+var queue = new BusQueueReciever("Name", "Connection String");
+new BufferedReciever<Model>(queue, new EventHandler())
 ```
