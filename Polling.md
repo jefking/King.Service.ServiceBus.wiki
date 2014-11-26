@@ -19,7 +19,7 @@ class MyDequeue : BusDequeue<Model>
     }
 }
 ```
-#### [IProcessor](https://github.com/jefking/King.Service/blob/master/King.Service/Data/Interfaces.cs)
+#### [IProcessor](https://github.com/jefking/King.Azure/blob/master/King.Azure/Data/Interfaces.cs)
 ```
 class MyProcessor : IProcessor<Model>
 {
