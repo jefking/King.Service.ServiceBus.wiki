@@ -9,6 +9,8 @@ In order to make this happen, the message is dequeued seconds before the server 
 ### Classes
 Queue to Buffer
 ```
+var queue = new BusQueueSender("Name", "Connection String");
+await queue.SendBuffered(model, DateTime.UtcNow.AddSeconds(30));
 ```
 
 Capture Events
