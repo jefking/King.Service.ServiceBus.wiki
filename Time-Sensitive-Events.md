@@ -1,5 +1,5 @@
 ### Use Case
-When you need an action to occur at a specific time.
+When you need an action to occur at a specific time. This is a great way to control the timing of operations and control the time of execution.
 
 ### Resolution
 Resolution is the ~Millisecond under normal operation, timing can change when Service Bus queue is under load, or failures are occurring.
