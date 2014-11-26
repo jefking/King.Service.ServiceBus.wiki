@@ -2,4 +2,6 @@
 When you need an action to occur at a specific time.
 
 ### Resolution
-~Millisecond
+Resolution is the ~Millisecond under normal operation, timing can change when Service Bus queue is under load, or failures are occurring.
+
+In order to make this happen, the message is dequeued seconds before the server will take action. When the message is dequeued, the thread is put to sleep and wakes up near to the time when work is to be done.
