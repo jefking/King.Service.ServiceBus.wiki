@@ -1,2 +1,1 @@
-* [King.Service Wiki](https://github.com/jefking/King.Service/wiki)
-* [King.Service Source Code](https://github.com/jefking/King.Service/)
+This library uses the [King.Service](https://github.com/jefking/King.Service/) framework to provide the needed decoupled runtime; for more information about how to implement this please read the: [King.Service Wiki](https://github.com/jefking/King.Service/wiki).
