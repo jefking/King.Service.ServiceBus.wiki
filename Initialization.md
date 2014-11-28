@@ -3,8 +3,7 @@ One of the best pieces of this framework is to enable you to isolate the creatio
 ### [Queue](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/InitializeBusQueue.cs)
 Initialize queue; creates a queue if it doesn't already exist
 ```
-var queue = new BusQueueSender("queue", "Connection String");
-new InitializeBusQueue(queue);
+new InitializeBusQueue("queue", "Connection String");
 ```
 
 ### [Topic](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/InitializeTopic.cs)
