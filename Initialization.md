@@ -12,3 +12,9 @@ Initialize topic; creates a topic if it doesn't already exist
 ```
 new InitializeTopic("topic", "Connection String");
 ```
+
+### [Hub](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/InitializeHub.cs)
+Initialize hub; creates a hub if it doesn't already exist
+```
+new InitializeHub("topic", "Connection String");
+```
