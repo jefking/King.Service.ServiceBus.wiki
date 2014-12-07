@@ -15,7 +15,8 @@ public class ScalableQueue : QueueAutoScaler<Configuration>
     public override IEnumerable<IScalable> ScaleUnit(Configuration data)
     {
         var queue = new BusQueueReciever("name", "connection");
-        yield return new BackoffRunner(new BusDequeue<ExampleModel>(queue, new ExampleProcessor()));
+        var dequeue = new BusDequeue<ExampleModel>(queue, new ExampleProcessor());
+        yield return new BackoffRunner(dequeue);
     }
 }
 ```
