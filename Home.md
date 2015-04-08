@@ -1,5 +1,5 @@
 ### Task scheduling for Azure and Windows Servers: Service Bus.
-+ Initialize: Queues, Topics, Hubs
++ Initialize: Queues, Topics, Event Hubs
 + Enqueue
 + Enqueue for dequeue at specific time
 + Dequeue
