@@ -1,32 +1,34 @@
 ### Use Case
-Use the Dequeue classes to simplify your implementation; providing you with standard error and message handling.
+There are several ways to achieve dequeuing; but I would suggest looking at the Dequeue Factory. This creates the queue, and then maintains dynamic frequency, batch sizing and number of threads polling.
 
-There are two actors for you to think about, the dequeue class which handles the actual dequeuing and de-serialization from the queue; and secondly a simple processing class to handle what you would like to do with the dequeued model.
+By using the factory, you are able to specify dynamic characteristics of the dequeuing; see the table below to understand the aspects of each priority.
 
-### Classes
-There are a couple ways to dequeue your data:
-* [BusDequeue\<T\>](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/BusDequeue.cs)
-* [BusDequeueBatch\<T\>](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/BusDequeueBatch.cs)
+| | Low | Medium | High | Definition |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| Throughput | 0.2-9 mps | 1.4-114 mps | 8.5-1568 mps | Approximate throughput rate (messages per second) |
+| Cost | $0.01-$0.02 | $0.01-$0.09 | $0.02-$0.89 | Approximate cost per month (per server) |
 
-### [Sample Code](https://github.com/jefking/King.Service.ServiceBus/tree/master/Demo)
-#### [Service Bus Dequeue](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/BusDequeue.cs)
+I have also created dequeuing for Service Bus check out: [King.Service.ServiceBus](https://github.com/jefking/King.Service.ServiceBus).
+
+### [Sample Code](https://github.com/jefking/King.Service.ServiceBus/tree/master/Demo/King.Service.ServiceBus.WorkerRole/Queue)
+
+### [Dequeue Factory](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/BusDequeueFactory.cs)
 ```
-class MyDequeue : BusDequeue<Model>
+public class Factory : ITaskFactory<Configuration>
 {
-    public MyDequeue(string connectionString)
-        : base("queue", connectionString, new MyProcessor())
+    public IEnumerable<IRunnable> Tasks(Configuration config)
     {
-    }
-}
-```
-#### [IProcessor](https://github.com/jefking/King.Azure/blob/master/King.Azure/Data/Interfaces.cs)
-```
-class MyProcessor : IProcessor<Model>
-{
-    public Task<bool> Process(Model data)
-    {
-        // Process/store model here
-        return Task.FromResult<bool>(true);
+        var f = new BusDequeueFactory(config.ConnectionString);
+        var setup = new Setup()
+        {
+            Processor = () => { return new MyProcessor(); },
+            Name = config.Name,
+        };
+            
+        foreach (var t in f.Tasks(setup))
+        {
+            yield return t;
+        }
     }
 }
 ```
