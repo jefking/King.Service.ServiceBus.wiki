@@ -16,9 +16,14 @@ public class Factory : ITaskFactory<Configuration>
 {
     public IEnumerable<IRunnable> Tasks(Configuration config)
     {
+        var setup = new QueueSetupProcessor<Processor, Model>()
+        {
+            Priority = QueuePriority.Medium,
+            Name = "queue-name",
+        };
+            
         var f = new DequeueFactory("Connection String");
-
-        foreach (var t in f.Tasks("Queue Name", ()=>{return new Processor();}))
+        foreach (var t in f.Tasks(setup))
         {
             yield return t;
         }
