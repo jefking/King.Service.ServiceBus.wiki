@@ -16,12 +16,8 @@ public class Factory : ITaskFactory<Configuration>
 {
     public IEnumerable<IRunnable> Tasks(Configuration config)
     {
-        var tasks = List<IRunnable>();
-
         var f = new DequeueFactory("Connection String");
-        tasks.AddRange(f.Dequeue<CompanyProcessor, CompanyModel>("queue-name", QueuePriority.Medium));
-
-        return tasks;
+        return f.Dequeue<CompanyProcessor, CompanyModel>("queue-name", QueuePriority.Medium);
     }
 }
 ```
