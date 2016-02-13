@@ -21,3 +21,14 @@ public class Factory : ITaskFactory<Configuration>
     }
 }
 ```
+#### Sharded Queue
+```
+public class Factory : ITaskFactory<Configuration>
+{
+    public IEnumerable<IRunnable> Tasks(Configuration config)
+    {
+        var f = new DequeueFactory("Connection String");
+        return f.Shards<CompanyProcessor, CompanyModel>("queue-name", 10);
+    }
+}
+```
