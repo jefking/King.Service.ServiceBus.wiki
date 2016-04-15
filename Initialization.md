@@ -1,19 +1,19 @@
 One of the best pieces of this framework is to enable you to isolate the creation of the resources that you need when your application loads up. A series of classes help you build your storage story easily and quickly.
 
-### [Queue](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/InitializeBusQueue.cs)
+### Queue
 Initialize queue; creates a queue if it doesn't already exist
 ```
-new InitializeBusQueue("queue", "Connection String");
+new InitializeStorageTask(new BusQueue("queue", "Connection String"));
 ```
 
-### [Topic](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/InitializeTopic.cs)
+### Topic
 Initialize topic; creates a topic if it doesn't already exist
 ```
-new InitializeTopic("topic", "Connection String");
+new InitializeStorageTask(new BusTopic("topic", "Connection String"));
 ```
 
-### [Hub](https://github.com/jefking/King.Service.ServiceBus/blob/master/King.Service.ServiceBus/InitializeHub.cs)
+### Hub
 Initialize hub; creates a hub if it doesn't already exist
 ```
-new InitializeHub("hub", "Connection String");
+new InitializeStorageTask(new BusHub("hub", "Connection String"));
 ```
