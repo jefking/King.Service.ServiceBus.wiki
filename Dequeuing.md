@@ -5,7 +5,7 @@ By using the factory, you are able to specify dynamic characteristics of the deq
 
 | | Low | Medium | High | Definition |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Throughput | 0.2-9 | 0.5-102.4 | 8.5-800 | Approx. throughput rate (msgs per second per task) |
+| Throughput | 0.7-12.8 | 2.1-102 | 25.6-800 | Approx. throughput rate (msgs per second per task) |
 | Cost | $0.07-$1.70 | $0.21-$10.20 | $1.70-$63.72 | Approx. cost per month (per task) |
 
 ### [Sample Code](https://github.com/jefking/King.Service.ServiceBus/tree/master/Demo/King.Service.ServiceBus.WorkerRole/Queue)
