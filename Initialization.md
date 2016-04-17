@@ -10,6 +10,7 @@ new InitializeStorageTask(new BusQueue("queue", "Connection String"));
 Initialize topic; creates a topic if it doesn't already exist
 ```
 new InitializeStorageTask(new BusTopic("topic", "Connection String"));
+new InitializeStorageTask(new BusTopic("topic", "Connection String", "subscription", "filter"));
 ```
 
 ### Hub
