@@ -12,9 +12,3 @@ Initialize topic; creates a topic if it doesn't already exist
 new InitializeStorageTask(new BusTopic("topic", "Connection String"));
 new InitializeStorageTask(new BusTopic("topic", "Connection String", "subscription", "filter"));
 ```
-
-### Hub
-Initialize hub; creates a hub if it doesn't already exist
-```
-new InitializeStorageTask(new BusHub("hub", "Connection String"));
-```
