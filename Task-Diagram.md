@@ -1,1 +1,0 @@
-![Task Diagrams](https://raw.githubusercontent.com/jefking/King.Service.ServiceBus/master/Diagrams/Tasks.png)
